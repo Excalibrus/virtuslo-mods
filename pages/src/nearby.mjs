@@ -249,7 +249,7 @@ const fieldGroups = [{
          fmt: fmtName},
         {id: 'vs-category', defaultEn: true, label: 'VirtuSlo Category', headerLabel: 'Category',
          get: vsCategory, fmt: categoryHTML, sortValue: x => vsCategory(x)?.order ?? null, reverse: true,
-         tooltip: "The rider's category in this VirtuSlo race\n\nRead from the VirtuSlo website, " +
+         tooltip: "The rider's category in this VirtuSlo race\n\nRead from the VirtuSlo Racing app, " +
                   'by the Zwift event they ride in'},
         {id: 'f-last', defaultEn: false, label: 'F. Last', get: x => x.athlete && x.athlete.fLast,
          fmt: fmtName},

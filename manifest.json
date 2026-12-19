@@ -2,7 +2,7 @@
     "manifest_version": 1,
     "id": "virtuslo-mods",
     "name": "VirtuSlo Mods",
-    "description": "VirtuSlo windows for Sauce for Zwift: Nearby and Groups with each rider's VirtuSlo category. Based on those windows of Sauce for Zwift.",
+    "description": "Sauce for Zwift's Nearby and Groups windows, modified to show each rider's VirtuSlo category.",
     "author": "VirtuSlo Racing",
     "website_url": "https://virtuslo.racing",
     "version": "0.1.0",

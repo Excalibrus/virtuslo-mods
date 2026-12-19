@@ -1,15 +1,11 @@
 # VirtuSlo Mods
 
-> **Built on [Sauce for Zwift](https://www.sauce.llc/products/sauce4zwift/) by Sauce LLC.**
-> Sauce does all the real work: it reads the game, runs these windows and draws them. The two
-> windows here are Sauce's own Nearby and Groups windows with a few VirtuSlo additions, and Sauce
-> loads them as mods. Thank you, Sauce, for the app and for making it open to mods.
-> If you find Sauce useful, consider [supporting it](https://www.sauce.llc/products/sauce4zwift/).
-> These mods are not made or supported by Sauce LLC: please send questions about them to
-> VirtuSlo, not to Sauce.
+> Built on [Sauce for Zwift](https://www.sauce.llc/products/sauce4zwift/) by Sauce LLC, which does
+> the real work. Thanks to Sauce for a great app and for opening it to mods. These mods aren't made
+> or supported by Sauce LLC, so please bring any questions to us, not to them.
 
-Two extra windows for Sauce for Zwift that show each rider's category in the VirtuSlo race you
-are riding, as the [VirtuSlo website](https://virtuslo.racing) shows it.
+Sauce's Nearby and Groups windows, modified to show each rider's category in the VirtuSlo race
+you're riding. The categories come from the [VirtuSlo Racing](https://virtuslo.racing) app.
 
 | VirtuSlo Nearby | VirtuSlo Groups |
 |---|---|
@@ -96,17 +92,17 @@ Both windows keep their own settings, so they don't change Sauce's own Nearby an
 
 ## Which category a rider has
 
-Both windows work it out from the Zwift event the rider is in: our website knows the Zwift event
-of every start.
+Both windows work it out from the Zwift event the rider is in: the VirtuSlo Racing app knows the
+Zwift event of every start.
 
 - A rider in our event has the category of their start. One who joined the wrong zone keeps the
   category of their own start.
 - Two of our categories in one Zwift pen (Diamond and Ruby both in A, say) are told apart: the
   category comes from each rider's own entry, not from the pen.
-- A rider in our event who isn't entered on our website has no category.
+- A rider in our event who isn't entered in the VirtuSlo Racing app has no category.
 - A rider in no Zwift event, or in an event that isn't ours, has no category.
 
-## What it asks our website, and when
+## What it asks the VirtuSlo Racing app, and when
 
 One request, `GET https://api.virtuslo.racing/api/current-zones`, with no sign-in and nothing
 about you or the riders around you. The answer is every start of our races from 3 hours ago to 3
@@ -120,7 +116,7 @@ A window asks:
 - when a rider near you is in a Zwift event it doesn't know, or in ours but not listed (a late
   entry): at most once a minute, and for the same event or rider at most every 10 minutes.
 
-If our website can't be reached, there are no categories and the window says
+If the app can't be reached, there are no categories and the window says
 "VirtuSlo data not loaded, retrying". It tries again every minute. Once it has loaded, the last
 data stays until a reload works.
 
@@ -134,8 +130,8 @@ data stays until a reload works.
 - Sauce's own modules and styles are loaded from the running Sauce (`/pages/…`), not copied.
 - Tests: `npm test` (Node 20 or newer, nothing to install). They run on a saved answer of
   `/current-zones` in `test/fixtures/`, with riders' Zwift IDs replaced.
-- The tag, the rings and their colours follow the VirtuSlo website's category tag (its decision
-  D325). When the website's tag changes, change `virtuslo.css` and `categoryPaint()` to match.
+- The tag, the rings and their colours follow the VirtuSlo Racing app's category tag (its decision
+  D325). When the app's tag changes, change `virtuslo.css` and `categoryPaint()` to match.
 - The filter's ticks are built from `/current-zones` each time the settings open, one per name as
-  the website shows it (`GELS - Diamond` → Diamond, accents and case ignored). The ticked names are
+  the app shows it (`GELS - Diamond` → Diamond, accents and case ignored). The ticked names are
   the setting `vsCats`; a ticked name the watched rider's race doesn't have changes nothing.
