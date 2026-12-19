@@ -1,0 +1,34 @@
+{
+    "manifest_version": 1,
+    "id": "virtuslo-mods",
+    "name": "VirtuSlo Mods",
+    "description": "VirtuSlo windows for Sauce for Zwift: Nearby and Groups with each rider's VirtuSlo category. Based on those windows of Sauce for Zwift.",
+    "author": "VirtuSlo Racing",
+    "website_url": "https://virtuslo.racing",
+    "version": "0.1.0",
+    "web_root": "pages",
+    "windows": [
+        {
+            "file": "pages/nearby.html",
+            "id": "virtuslo-nearby",
+            "name": "VirtuSlo Nearby",
+            "description": "The riders around you, with their VirtuSlo category in our races",
+            "overlay": false,
+            "default_bounds": {
+                "width": 900,
+                "height": 0.8
+            }
+        },
+        {
+            "file": "pages/groups.html",
+            "id": "virtuslo-groups",
+            "name": "VirtuSlo Groups",
+            "description": "The groups around you, the ring showing their VirtuSlo categories in our races",
+            "overlay": true,
+            "default_bounds": {
+                "width": 0.15,
+                "height": 0.65
+            }
+        }
+    ]
+}

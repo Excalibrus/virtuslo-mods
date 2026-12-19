@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  VirtuSlo Nearby — based on pages/nearby.html of Sauce for Zwift (https://github.com/SauceLLC/sauce4zwift,
+  commit 134a54a), Copyright (C) Sauce LLC. Modified by VirtuSlo Racing, 2026: its own settings
+  key and title, the VirtuSlo logo, Sauce's files loaded from /pages/, and the Category column's status line. GNU GPL v3 or later.
+-->
+<html class="passive-overlay-scrollbars" tabindex="0" data-settings-key="virtuslo-nearby-settings-v1">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+        <meta name="apple-mobile-web-app-capable" content="yes"/>
+        <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';"/>
+
+        <title>VirtuSlo Nearby</title>
+
+        <script src="/pages/src/preloads.js"></script>
+
+        <link id="favicon" rel="shortcut icon" href="images/logo.png"/>
+        <link rel="stylesheet" href="/pages/css/common.css"/>
+        <link rel="stylesheet" href="/pages/css/nearby.css"/>
+        <link rel="stylesheet" href="css/virtuslo.css"/>
+
+        <script type="module">
+            import {main} from './src/nearby.mjs';
+            main();
+        </script>
+    </head>
+    <body>
+        <div id="titlebar">
+            <header>
+                <div class="logo"><img src="images/logo.png" alt=""/></div>
+                <div class="title">VirtuSlo Nearby</div>
+                <div class="filter"
+                     title="Filter which rows to show.  Use the | character for multiple terms, e.g. &quot;frank|sarah&quot;">
+                    <input type="text" name="filter" placeholder="filter"></input></div>
+                <div class="filler"></div>
+                <div class="buttons">
+                    <a class="button open-settings" href="nearby-settings.html?width=1150&height=0.7&child-window"
+                       title="Open settings window" target="nearby-settings"><ms>settings</ms></a>
+                    <div title="Minimize" class="button minimize electron-only"><ms>minimize</ms></div>
+                    <div title="Close this window" class="button close electron-only"><ms>close</ms></div>
+                </div>
+            </header>
+        </div>
+        <div id="content">
+            <table>
+                <thead><tr></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div id="vs-status" hidden>VirtuSlo data not loaded, retrying</div>
+        <div id="hintbar">
+            <div class="hint"></div>
+        </div>
+    </body>
+</html>

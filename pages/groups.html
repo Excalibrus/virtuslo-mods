@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  VirtuSlo Groups — based on pages/groups.html of Sauce for Zwift (https://github.com/SauceLLC/sauce4zwift,
+  commit 134a54a, 14 Dec 2026), Copyright (C) Sauce LLC. Modified by VirtuSlo Racing, 2026: its own settings
+  key and title, the VirtuSlo logo, Sauce's files loaded from /pages/, and the ring showing VirtuSlo categories. GNU GPL v3 or later (see CHANGES.md).
+-->
+<html class="use-aspect-ratio" tabindex="0" data-settings-key="virtuslo-groups-settings-v1">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+        <meta name="apple-mobile-web-app-capable" content="yes"/>
+        <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';"/>
+
+        <title>VirtuSlo Groups</title>
+
+        <script src="/pages/src/preloads.js"></script>
+
+        <link id="favicon" rel="shortcut icon" href="images/logo.png"/>
+        <link rel="stylesheet" href="/pages/css/common.css"/>
+        <link rel="stylesheet" href="/pages/css/groups.css"/>
+        <link rel="stylesheet" href="css/virtuslo.css"/>
+
+        <script type="module">
+            import {main} from './src/groups.mjs';
+            main();
+        </script>
+    </head>
+    <body class="transparent-bg">
+        <div id="titlebar">
+            <header>
+                <div class="logo"><img src="images/logo.png" alt=""/></div>
+                <div class="title">VirtuSlo Groups</div>
+                <div class="filler"></div>
+                <div class="buttons">
+                    <a class="button open-settings" href="groups-settings.html?width=480&height=720&child-window"
+                       title="Open settings window" target="groups-settings"><ms>settings</ms></a>
+                    <div title="Minimize" class="button minimize electron-only"><ms>minimize</ms></div>
+                    <div title="Close this window" class="button close electron-only"><ms>close</ms></div>
+                </div>
+            </header>
+        </div>
+        <div id="content">
+            <div id="meta" class="app-drag"></div>
+            <div id="container">
+                <div id="ahead"></div>
+                <div id="behind"></div>
+            </div>
+            <div class="zoom-out" title="Click to switch to groups view"><img src="/pages/images/fa/search-minus-duotone.svg"/></div>
+         </div>
+        <div id="vs-status" hidden>VirtuSlo data not loaded, retrying</div>
+        <div id="hintbar">
+            <div class="hint"></div>
+        </div>
+    </body>
+</html>

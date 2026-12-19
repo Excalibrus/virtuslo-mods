@@ -1,0 +1,11 @@
+{
+  "name": "virtuslo-mods",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VirtuSlo Mods: Sauce for Zwift's Nearby and Groups windows with each rider's VirtuSlo category",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "from": "2026-12-13T14:31:50Z",
+  "to": "2026-12-13T20:31:50Z",
+  "races": [
+    {
+      "id": 6,
+      "name": "VirtuSlo 4Endurance League '26",
+      "pens": [
+        {
+          "id": 43,
+          "name": "GELS - Diamond",
+          "color": "#9ED8EB"
+        },
+        {
+          "id": 44,
+          "name": "GELS - Ruby",
+          "color": "#9B1B22"
+        },
+        {
+          "id": 46,
+          "name": "GELS - Emerald",
+          "color": "#0E6E40"
+        },
+        {
+          "id": 47,
+          "name": "GELS - Sapphire",
+          "color": "#114282"
+        },
+        {
+          "id": 49,
+          "name": "GELS - Amethyst",
+          "color": "#6E2E8F"
+        },
+        {
+          "id": 50,
+          "name": "GELS - Platinum",
+          "color": "#E3ECE9"
+        },
+        {
+          "id": 51,
+          "name": "BARS - Gold",
+          "color": "#B38936"
+        },
+        {
+          "id": 52,
+          "name": "BARS - Silver",
+          "color": "#5E6568"
+        },
+        {
+          "id": 53,
+          "name": "BARS - Bronze",
+          "color": "#A36637"
+        },
+        {
+          "id": 54,
+          "name": "BARS - Copper",
+          "color": "#BD6931"
+        }
+      ],
+      "stages": [
+        {
+          "id": 24,
+          "name": "Stage 6",
+          "zones": [
+            {
+              "id": 284,
+              "name": "ZONE 2",
+              "starts_at": "2026-12-13T17:05:00Z",
+              "zwift_event_id": 5777190,
+              "zwift_category": "A",
+              "pen_id": 43,
+              "riders": [
+                101,
+                102
+              ]
+            },
+            {
+              "id": 285,
+              "name": "ZONE 2",
+              "starts_at": "2026-12-13T17:05:00Z",
+              "zwift_event_id": 5777190,
+              "zwift_category": "a",
+              "pen_id": 44,
+              "riders": [
+                103
+              ]
+            },
+            {
+              "id": 286,
+              "name": "ZONE 2",
+              "starts_at": "2026-12-13T17:07:00Z",
+              "zwift_event_id": 5777190,
+              "zwift_category": "b",
+              "pen_id": 46,
+              "riders": []
+            },
+            {
+              "id": 290,
+              "name": "ZONE 2",
+              "starts_at": "2026-12-13T17:07:00Z",
+              "zwift_event_id": 5777209,
+              "zwift_category": "B",
+              "pen_id": 51,
+              "riders": [
+                107
+              ]
+            },
+            {
+              "id": 287,
+              "name": "ZONE 2",
+              "starts_at": "2026-12-13T17:09:00Z",
+              "zwift_event_id": 5777190,
+              "zwift_category": "c",
+              "pen_id": 47,
+              "riders": []
+            },
+            {
+              "id": 291,
+              "name": "ZONE 2",
+              "starts_at": "2026-12-13T17:09:00Z",
+              "zwift_event_id": 5777209,
+              "zwift_category": "C",
+              "pen_id": 52,
+              "riders": []
+            },
+            {
+              "id": 288,
+              "name": "ZONE 2",
+              "starts_at": "2026-12-13T17:11:00Z",
+              "zwift_event_id": 5777190,
+              "zwift_category": "d",
+              "pen_id": 49,
+              "riders": [
+                104
+              ]
+            },
+            {
+              "id": 292,
+              "name": "ZONE 2",
+              "starts_at": "2026-12-13T17:11:00Z",
+              "zwift_event_id": 5777209,
+              "zwift_category": "D",
+              "pen_id": 53,
+              "riders": []
+            },
+            {
+              "id": 293,
+              "name": "ZONE 2",
+              "starts_at": "2026-12-13T17:11:00Z",
+              "zwift_event_id": 5777209,
+              "zwift_category": "d",
+              "pen_id": 54,
+              "riders": []
+            },
+            {
+              "id": 289,
+              "name": "ZONE 2",
+              "starts_at": "2026-12-13T17:13:00Z",
+              "zwift_event_id": 5777190,
+              "zwift_category": "e",
+              "pen_id": 50,
+              "riders": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+/*
+ * VirtuSlo Mods — the category tag and ring.
+ * Copyright (C) 2026 VirtuSlo Racing. Licensed under the GNU GPL v3 or later (see LICENSE).
+ *
+ * The category tag is the VirtuSlo website's (its D325, ui/pen-tag.css), its small size as on
+ * Race Live Tracking's rider rows: a box with 5px corners, a 1px edge at 60% of the category's
+ * mark, a wash from 22% beside the number to 6% three quarters across, and the number white on
+ * the mark deepened until white reads 4.5:1 (--pen-deep, worked out in virtuslo.mjs). The
+ * website's 12px text and 20px height become em here, so the tag follows Sauce's font scaling.
+ */
+
+.vs-tag {
+    --fs: 0.8em;
+    --tag-mark: var(--pen-mark, #828a91);
+    --tag-edge: color-mix(in srgb, var(--tag-mark) 60%, transparent);
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    height: calc(var(--fs) * 1.667);
+    max-width: 100%;
+    min-width: 0;
+    vertical-align: middle;
+    border: 1px solid var(--tag-edge);
+    border-radius: calc(var(--fs) * 0.42);
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--tag-mark) 22%, transparent) 0%,
+        color-mix(in srgb, var(--tag-mark) 6%, transparent) 75%
+    );
+    color: inherit;
+    font-size: var(--fs);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    font-variant: normal;
+}
+
+.vs-tag-num {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 1.667em;
+    margin: -1px 0 -1px -1px;
+    border-radius: 0.42em;
+    background: var(--pen-deep, var(--tag-mark));
+    color: #fff;
+    font-size: 0.917em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 1px 0 2px rgb(0 0 0 / 0.45);
+}
+
+/* A category that is none of the club's ten: its dot in a lightly tinted slot. */
+.vs-tag-num.vs-tag-dot {
+    background: color-mix(in srgb, var(--tag-mark) 22%, transparent);
+    box-shadow: none;
+}
+
+.vs-tag-dot::before {
+    content: '';
+    width: 0.4375em;
+    height: 0.4375em;
+    border-radius: 9999px;
+    background: var(--tag-mark);
+}
+
+.vs-tag-label {
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 0.667em;
+    text-overflow: ellipsis;
+}
+
+/* A rider in our race's Zwift event who isn't entered on the website. */
+.vs-none {
+    color: color-mix(in srgb, currentColor 55%, transparent);
+    font-size: 0.9em;
+}
+
+/* Shown only while the first load of our data hasn't worked; it retries every minute. */
+#vs-status {
+    flex: none;
+    padding: 0.25em 0.8em;
+    font-size: 0.8em;
+    text-align: center;
+    color: color-mix(in srgb, currentColor 70%, transparent);
+    background: rgb(0 0 0 / 0.35);
+}
+
+#vs-status[hidden] {
+    display: none;
+}
+
+/* Nearby's settings: the Category filter, a tick per category in two columns. */
+.vs-cats {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.4em;
+}
+.vs-cats key {
+    /* as Sauce's own setting rows (form label key) */
+    display: inline-block;
+    margin-right: 0.4em;
+    min-width: 16ch;
+}
+.vs-cat-ticks {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.2em 1.2em;
+}
+form .vs-cat {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    margin-bottom: 0;
+    font-weight: normal;
+}
+.vs-cat-note {
+    opacity: 0.7;
+}
