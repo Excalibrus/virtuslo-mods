@@ -59,10 +59,9 @@ Open the window's settings (the cog) and tick categories under **VirtuSlo catego
 riders in a ticked category show; **Not entered** shows riders in our event who aren't entered.
 Nothing ticked shows everyone.
 
-The ticks are the categories of our races on Zwift now (from 3 hours ago to 3 hours ahead), so
-they change from race to race. A name used by two races, such as Diamond, is one tick. A name you
-tick stays ticked for the next race that has it. With none of our races on Zwift, the settings say
-"No VirtuSlo race on Zwift now".
+The ticks are the categories of our races on Zwift now, so they change from race to race. A name
+used by two races, such as Diamond, is one tick. A name you tick stays ticked for the next race
+that has it. With none of our races on Zwift, the settings say "No VirtuSlo race on Zwift now".
 
 ![Nearby with only Ruby ticked](docs/images/nearby-filter.png)
 
@@ -102,23 +101,8 @@ Zwift event of every start.
 - A rider in our event who isn't entered in the VirtuSlo Racing app has no category.
 - A rider in no Zwift event, or in an event that isn't ours, has no category.
 
-## What it asks the VirtuSlo Racing app, and when
-
-One request, `GET https://api.virtuslo.racing/api/current-zones`, with no sign-in and nothing
-about you or the riders around you. The answer is every start of our races from 3 hours ago to 3
-hours ahead: its Zwift event, its category, and its riders' Zwift IDs.
-
-A window asks:
-
-- when it opens;
-- every 2 minutes while one of those starts is still ahead, and once more at each start, so a
-  rider moved to another category before the start shows the new one;
-- when a rider near you is in a Zwift event it doesn't know, or in ours but not listed (a late
-  entry): at most once a minute, and for the same event or rider at most every 10 minutes.
-
-If the app can't be reached, there are no categories and the window says
-"VirtuSlo data not loaded, retrying". It tries again every minute. Once it has loaded, the last
-data stays until a reload works.
+If the categories can't be loaded, the window says "VirtuSlo data not loaded, retrying" and keeps
+trying every minute.
 
 ## For developers
 
@@ -128,10 +112,10 @@ data stays until a reload works.
 - `pages/src/virtuslo.mjs` (our data, the rings and the category filter, shared by both windows)
   and `pages/css/virtuslo.css` (the category tag and the filter's ticks) are new.
 - Sauce's own modules and styles are loaded from the running Sauce (`/pages/…`), not copied.
-- Tests: `npm test` (Node 20 or newer, nothing to install). They run on a saved answer of
-  `/current-zones` in `test/fixtures/`, with riders' Zwift IDs replaced.
+- Tests: `npm test` (Node 20 or newer, nothing to install). They run on saved data in
+  `test/fixtures/`, with riders' Zwift IDs replaced.
 - The tag, the rings and their colours follow the VirtuSlo Racing app's category tag (its decision
   D325). When the app's tag changes, change `virtuslo.css` and `categoryPaint()` to match.
-- The filter's ticks are built from `/current-zones` each time the settings open, one per name as
-  the app shows it (`GELS - Diamond` → Diamond, accents and case ignored). The ticked names are
-  the setting `vsCats`; a ticked name the watched rider's race doesn't have changes nothing.
+- The filter's ticks are built each time the settings open, one per name as the app shows it
+  (`GELS - Diamond` → Diamond, accents and case ignored). The ticked names are the setting
+  `vsCats`; a ticked name the watched rider's race doesn't have changes nothing.
