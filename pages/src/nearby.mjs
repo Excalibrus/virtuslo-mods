@@ -7,7 +7,7 @@
  * - Sauce's own modules are imported from Sauce itself (/pages/src/…), which runs this mod;
  * - Sauce's error reporting (Common.enableSentry) is left out: our errors are not Sauce's;
  * - the window keeps its own columns and sort under virtuslo-* keys;
- * - links to Sauce's pages and pictures point at /pages/…, since this page lives under /mods/;
+ * - links to Sauce's pages and pictures point at /pages/…, since this page lives under /mods/, the country flags too;
  * - a new column, Category: the rider's category in the VirtuSlo race of their Zwift event
  *   (virtuslo.mjs), on by default right after Name, with a status line while our data isn't loaded.
  * - a Category filter in the settings (a tick per category of our races on Zwift now and "Not
@@ -244,7 +244,8 @@ const fieldGroups = [{
         {id: 'female', defaultEn: false, label: 'Female', headerLabel: '<ms>female</ms>',
          get: x => x.athlete?.gender === 'female', fmt: x => x ? '<ms title="Female">female</ms>' : ''},
         {id: 'nation', defaultEn: true, label: 'Country Flag', headerLabel: '<ms>flag</ms>',
-         get: x => x.athlete && x.athlete.countryCode, fmt: Common.fmtFlag},
+         get: x => x.athlete && x.athlete.countryCode,
+         fmt: x => Common.fmtFlag(x).replace(' src="deps/', ' src="/pages/deps/')},
         {id: 'name', defaultEn: true, label: 'Name', get: x => x.athlete && x.athlete.sanitizedFullname,
          fmt: fmtName},
         {id: 'vs-category', defaultEn: true, label: 'VirtuSlo Category', headerLabel: 'Category',

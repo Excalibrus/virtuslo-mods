@@ -1,5 +1,10 @@
 # Changes
 
+## 0.1.1 — 21 December 2026
+
+- VirtuSlo Nearby: the Country column shows the flags again. Sauce's flag pictures are found
+  under `/pages/deps/flags/`, as the window lives under `/mods/` (`pages/src/nearby.mjs`).
+
 ## 0.1.0 — 19 December 2026
 
 The first version, from Sauce for Zwift's Nearby and Groups windows at Sauce's commit 134a54a

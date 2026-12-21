@@ -5,7 +5,7 @@
     "description": "Sauce for Zwift's Nearby and Groups windows, modified to show each rider's VirtuSlo category.",
     "author": "VirtuSlo Racing",
     "website_url": "https://virtuslo.racing",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "web_root": "pages",
     "windows": [
         {
